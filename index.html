@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APE NIGHT</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080b10;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header { padding: 35px 12px 15px; }
+h1 {
+  font-size: 48px;
+  letter-spacing: 5px;
+  color: #b8ff75;
+  text-shadow: 0 0 20px #64a83d;
+}
+.subtitle { color: #aab2bd; }
+h2 { margin-top: 35px; }
+.portals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 14px;
+  padding: 18px;
+  max-width: 850px;
+  margin: auto;
+}
+.portal {
+  min-height: 145px;
+  border: 2px solid #50634c;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#202c25,#10151b);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 15px;
+}
+.portal:active { background: #405d37; }
+.portal span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+#status {
+  color: #b8ff75;
+  min-height: 30px;
+  padding: 15px;
+}
+footer { color: #68727e; padding: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>APE NIGHT</h1>
+  <p class="subtitle">ENTER THE NIGHT</p>
+  <p>50 PLAYER MULTIPLAYER</p>
+</header>
+
+<h2>CHOOSE A PORTAL</h2>
+
+<div class="portals">
+  <button class="portal" onclick="join('Abandoned Mall')">
+    <span>🏬</span>ABANDONED MALL
+  </button>
+  <button class="portal" onclick="join('Abandoned School')">
+    <span>🏫</span>ABANDONED SCHOOL
+  </button>
+  <button class="portal" onclick="join('School')">
+    <span>🚪</span>SCHOOL
+  </button>
+  <button class="portal" onclick="join('Backrooms')">
+    <span>🟨</span>BACKROOMS
+  </button>
+  <button class="portal" onclick="join('Cave')">
+    <span>🕳️</span>CAVE
+  </button>
+</div>
+
+<p id="status">Select a portal to explore</p>
+<footer>APE NIGHT • PRE-ALPHA</footer>
+
+<script>
+function join(map) {
+  document.getElementById("status").textContent =
+    map + " selected! Multiplayer coming soon.";
+}
+</script>
+</body>
+</html>
