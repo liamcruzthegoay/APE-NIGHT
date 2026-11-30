@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APE NIGHT | Cosmetics</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d0b;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px}
+h1{color:#b8ff75;font-size:38px;letter-spacing:4px}
+.coins{
+ display:inline-block;background:#26351e;
+ border:1px solid #b8ff75;border-radius:20px;
+ padding:12px 20px;color:#d6ffad;
+}
+h2{margin-top:30px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px;padding:18px;max-width:700px;margin:auto;
+}
+.item{
+ background:#172019;border:1px solid #43533f;
+ border-radius:15px;padding:18px;
+}
+.preview{font-size:45px;margin:10px}
+button{
+ background:#b8ff75;color:#10150e;
+ border:0;border-radius:9px;padding:12px;
+ font-weight:bold;cursor:pointer;
+}
+button:disabled{background:#555;color:white}
+#message{color:#b8ff75;min-height:30px}
+.back{margin:20px;background:#303b32;color:white}
+</style>
+</head>
+<body>
+
+<header>
+<h1>APE NIGHT</h1>
+<h2>COSMETICS SHOP</h2>
+<div class="coins">🪙 APE COINS: <span id="coins">100</span></div>
+</header>
+
+<h2>HATS</h2>
+<div class="grid">
+<div class="item">
+<div class="preview">👑</div>
+<h3>Golden Crown</h3>
+<p>50 Coins</p>
+<button onclick="buy('Golden Crown',50,this)">BUY</button>
+</div>
+<div class="item">
+<div class="preview">🧢</div>
+<h3>Cool Cap</h3>
+<p>25 Coins</p>
+<button onclick="buy('Cool Cap',25,this)">BUY</button>
+</div>
+<div class="item">
+<div class="preview">🎩</div>
+<h3>Top Hat</h3>
+<p>35 Coins</p>
+<button onclick="buy('Top Hat',35,this)">BUY</button>
+</div>
+<div class="item">
+<div class="preview">🤠</div>
+<h3>Cowboy Hat</h3>
+<p>40 Coins</p>
+<button onclick="buy('Cowboy Hat',40,this)">BUY</button>
+</div>
+</div>
+
+<h2>GLASSES</h2>
+<div class="grid">
+<div class="item">
+<div class="preview">🕶️</div>
+<h3>Dark Shades</h3>
+<p>20 Coins</p>
+<button onclick="buy('Dark Shades',20,this)">BUY</button>
+</div>
+<div class="item">
+<div class="preview">🥽</div>
+<h3>Night Goggles</h3>
+<p>45 Coins</p>
+<button onclick="buy('Night Goggles',45,this)">BUY</button>
+</div>
+</div>
+
+<h2>YOUR INVENTORY</h2>
+<p id="inventory">Nothing purchased yet</p>
+<p id="message">Welcome to the shop!</p>
+
+<button class="back" onclick="location.href='index.html'">
+BACK TO LOBBY
+</button>
+
+<script>
+let coins=100;
+let inventory=[];
+
+function buy(name,price,button){
+ if(inventory.includes(name)){
+  document.getElementById("message").textContent="Already owned!";
+  return;
+ }
+ if(coins<price){
+  document.getElementById("message").textContent="Not enough coins!";
+  return;
+ }
+ coins-=price;
+ inventory.push(name);
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("inventory").textContent=inventory.join(", ");
+ button.textContent="OWNED";
+ button.disabled=true;
+ document.getElementById("message").textContent=name+" purchased!";
+}
+</script>
+
+</body>
+</html>
