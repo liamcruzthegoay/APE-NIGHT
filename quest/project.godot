@@ -1,0 +1,29 @@
+
+; APE NIGHT - QUEST EDITION
+; Godot 4 Project
+
+config_version=5
+
+[application]
+
+config/name="APE NIGHT Quest"
+config/description="A multiplayer horror adventure"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[physics]
+
+3d/default_gravity=9.8
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
