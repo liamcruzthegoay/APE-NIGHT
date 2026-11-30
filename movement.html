@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APE NIGHT Movement</title>
+<style>
+body{margin:0;overflow:hidden;background:#101010;font-family:Arial;color:white}
+#info{position:absolute;top:12px;left:12px}
+#controls{position:absolute;bottom:25px;width:100%;display:flex;justify-content:space-around}
+button{background:#333;color:white;border:2px solid white;border-radius:15px;padding:18px;font-size:18px}
+</style>
+</head>
+<body>
+<div id="info">APE NIGHT<br>Movement Test</div>
+<div id="controls">
+<button id="left">LEFT</button>
+<button id="forward">FORWARD</button>
+<button id="right">RIGHT</button>
+<button id="back">BACK</button>
+</div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x171717);
+
+const camera = new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,100);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x444444,2));
+
+const floor = new THREE.Mesh(
+ new THREE.PlaneGeometry(100,100),
+ new THREE.MeshStandardMaterial({color:0x333333})
+);
+floor.rotation.x=-Math.PI/2;
+scene.add(floor);
+
+const ape = new THREE.Group();
+scene.add(ape);
+
+function sphere(parent,x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(
+  new THREE.SphereGeometry(1,24,24),
+  new THREE.MeshStandardMaterial({color})
+ );
+ m.position.set(x,y,z);
+ m.scale.set(sx,sy,sz);
+ parent.add(m);
+ return m;
+}
+
+sphere(ape,0,1.4,0,.65,.75,.5,0x654321);
+sphere(ape,0,2.25,0,.48,.48,.45,0x654321);
+sphere(ape,-.19,2.3,.39,.09,.09,.06,0xffffff);
+sphere(ape,.19,2.3,.39,.09,.09,.06,0xffffff);
+sphere(ape,-.19,2.3,.445,.04,.05,.03,0x000000);
+sphere(ape,.19,2.3,.445,.04,.05,.03,0x000000);
+
+const arms=[];
+for(let side of [-1,1]){
+ const arm=sphere(ape,side*.85,1.35,0,.65,.18,.2,0x654321);
+ arm.rotation.z=side*.25;
+ arms.push(arm);
+}
+
+camera.position.set(0,4,7);
+camera.lookAt(ape.position);
+
+const keys={};
+const buttons=['left','right','forward','back'];
+buttons.forEach(id=>{
+ const b=document.getElementById(id);
+ b.addEventListener('pointerdown',e=>{e.preventDefault();keys[id]=true});
+ ['pointerup','pointerleave','pointercancel'].forEach(evt=>
+  b.addEventListener(evt,()=>keys[id]=false)
+ );
+});
+
+window.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+let t=0;
+function animate(){
+ requestAnimationFrame(animate);
+ t+=0.12;
+
+ let moving=false;
+ if(keys.forward||keys.w){ape.position.z-=.07;moving=true}
+ if(keys.back||keys.s){ape.position.z+=.07;moving=true}
+ if(keys.left||keys.a){ape.position.x-=.07;moving=true}
+ if(keys.right||keys.d){ape.position.x+=.07;moving=true}
+
+ arms.forEach((arm,i)=>{
+  arm.rotation.z=(i===0?-.25:.25)+(moving?Math.sin(t)*.35:0);
+ });
+
+ camera.position.x+=(ape.position.x-camera.position.x)*.08;
+ camera.position.z+=(ape.position.z+7-camera.position.z)*.08;
+ camera.lookAt(ape.position.x,1,ape.position.z);
+
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
